@@ -13,6 +13,9 @@ Robot Programming
 	
 	
 ### Mechanism1 - Gripper
+	Two stage (pneumatic?) extension
+		Extended - pick up one tub or bin
+		Retracted - lift stacks
 	
 
 ### Mechanism2 - Elevator
