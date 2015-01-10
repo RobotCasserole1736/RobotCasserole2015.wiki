@@ -4,7 +4,7 @@
 [Design Outline](https://github.com/RobotCasserole1736/RobotCasserole2015/wiki/Robot-Design)
 
 ### Scouting App
-
+[Scouting App Design](https://github.com/RobotCasserole1736/RobotCasserole2015/wiki/Scouting-App)
 
 
 
