@@ -16,10 +16,12 @@ Robot Programming
 	Two stage (pneumatic?) extension
 		Extended - pick up one tub or bin
 		Retracted - lift stacks
+
 	
 
 ### Mechanism2 - Elevator
 	Prototyping - Pulley and cable/Lead screw/chain system
+
 	
 
 ### Mechanism3 - Misc. Items
