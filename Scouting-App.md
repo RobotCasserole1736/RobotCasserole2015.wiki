@@ -26,7 +26,7 @@ Human Player
 * Throws Litter to opposite field? 
 
 
-Number of Stacks: 
+Number of Stacks: { could use "Periodic Table of Stacks" with [talley] under each for success/failed ?? }
 * 2 stacks: [talley] succeeded / [talley] failed / [talley] knocked over 
      1.  Bin Placed [talley] success /[talley] Attempts
 * 3 stacks: [talley] succeeded / [talley] failed / [talley] knocked over 
