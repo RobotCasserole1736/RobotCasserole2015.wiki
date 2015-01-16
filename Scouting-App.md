@@ -46,6 +46,6 @@ Litter:
 * Litter in stacked bins: 0-7
 
 ### Post-Match
-Alliance Score 
-Comments/Notes/overall impression [0-5]
+* Alliance Score 
+* Comments/Notes/overall impression [0-5]
 
