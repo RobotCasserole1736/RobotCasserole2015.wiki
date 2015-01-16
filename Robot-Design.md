@@ -13,20 +13,24 @@ Robot Programming
 	
 	
 ### Mechanism1 - Gripper
-	Two stage (pneumatic?) extension
-		Extended - pick up one tub or bin
+	single stage (pneumatic?) extension
+		Extended - pick up one tote
 		Retracted - lift stacks
+		grippers for bins (at ends) and totes
 
 	
 
 ### Mechanism2 - Elevator
-	Prototyping - Pulley and cable/Lead screw/chain system
+	Prototyping - Lead screw & chain system
+		limit switches or encoder to ID discrete levels
+		overall lift height around 64"+  (max allowed 70")
 
 	
 
 ### Mechanism3 - Misc. Items
 	Infrared distance centers
 	Want a camera…  per chief delphi posts/Ri3D game
+	gyro
 	
 	
 
