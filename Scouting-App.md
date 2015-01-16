@@ -5,7 +5,7 @@ Robot Style:
 * Drivetrain style? 
 * comments/notes
 
-### Capabilities:
+Capabilities:
 * Picks up totes?
 * Stacks totes? Levels: 0-6
 * Picks up bins?
