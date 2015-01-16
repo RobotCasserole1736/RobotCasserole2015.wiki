@@ -28,16 +28,19 @@ Human Player
 
 Number of Stacks: 
 * 2 stacks: [talley] succeeded / [talley] failed / [talley] knocked over 
-     ** Bin Placed [talley] success /[talley] Attempts
-* 3 stacks: [talley] succeeded / [talley] failed / [talley] knocked over / Bin Placed [talley] success /[talley] Attempts
-* 4 stacks: [talley] succeeded / [talley] failed / [talley] knocked over / Bin Placed [talley] success /[talley] Attempts
-* 5 stacks: [talley] succeeded / [talley] failed / [talley] knocked over / Bin Placed [talley] success /[talley] Attempts
-* 6 stacks: [talley] succeeded / [talley] failed / [talley] knocked over / Bin Placed [talley] success /[talley] Attempts
+     1.  Bin Placed [talley] success /[talley] Attempts
+* 3 stacks: [talley] succeeded / [talley] failed / [talley] knocked over 
+     1.   Bin Placed [talley] success /[talley] Attempts
+* 4 stacks: [talley] succeeded / [talley] failed / [talley] knocked over 
+     1.   Bin Placed [talley] success /[talley] Attempts
+* 5 stacks: [talley] succeeded / [talley] failed / [talley] knocked over 
+     1.   Bin Placed [talley] success /[talley] Attempts
+* 6 stacks: [talley] succeeded / [talley] failed / [talley] knocked over 
+     1.   Bin Placed [talley] success /[talley] Attempts
 	
 Litter:
 
 * Litter in landfill @ end of match: 0-10
 * Litter on field @ end of match: 0-10
 * Litter in stacked bins: 0-7
-
 
