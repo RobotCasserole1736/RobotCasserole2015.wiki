@@ -18,6 +18,8 @@ Capabilities:
 * Recycle Bins to Auto Zone? 0-3 succeeded / 0-3 failed
 * pulled recycle bins from step? 0-4 succeeded / 0-4 failed / no attempt
 
+* Autonomous Score
+
 ### TeleOp Mode
 
 Human Player
