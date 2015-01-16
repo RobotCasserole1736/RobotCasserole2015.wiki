@@ -3,6 +3,7 @@
 ### Robot Design
 Robot Style:
 * Drivetrain style? 
+* comments/notes
 
 Capabilities:
 * Picks up totes?
@@ -43,4 +44,6 @@ Litter:
 * Litter in landfill @ end of match: 0-10
 * Litter on field @ end of match: 0-10
 * Litter in stacked bins: 0-7
+
+Comments/Notes/overall impression [0-5]
 
