@@ -5,7 +5,7 @@ Robot Style:
 * Drivetrain style? 
 * comments/notes
 
-Capabilities:
+### Capabilities:
 * Picks up totes?
 * Stacks totes? Levels: 0-6
 * Picks up bins?
@@ -45,5 +45,7 @@ Litter:
 * Litter on field @ end of match: 0-10
 * Litter in stacked bins: 0-7
 
+### Post-Match
+Alliance Score 
 Comments/Notes/overall impression [0-5]
 
