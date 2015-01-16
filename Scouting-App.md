@@ -27,7 +27,8 @@ Human Player
 
 
 Number of Stacks: 
-* 2 stacks: [talley] succeeded / [talley] failed / [talley] knocked over / Bin Placed [talley] success /[talley] Attempts
+* 2 stacks: [talley] succeeded / [talley] failed / [talley] knocked over 
+     ** Bin Placed [talley] success /[talley] Attempts
 * 3 stacks: [talley] succeeded / [talley] failed / [talley] knocked over / Bin Placed [talley] success /[talley] Attempts
 * 4 stacks: [talley] succeeded / [talley] failed / [talley] knocked over / Bin Placed [talley] success /[talley] Attempts
 * 5 stacks: [talley] succeeded / [talley] failed / [talley] knocked over / Bin Placed [talley] success /[talley] Attempts
