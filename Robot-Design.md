@@ -1,9 +1,9 @@
 Robot Programming
 
 ### Drivetrain -  5 wheel omni with 5th wheel offset
-	M1 - A + D  (2 SIMs - Belt Drive)
-	M2 - C + E  (2 SIMs - Belt Drive)
-	M3 - B        (1 SIM - Direct Drive)
+	M1 - A + D  (2 SIMs - Belt Drive) + encoder
+	M2 - C + E  (2 SIMs - Belt Drive) + encoder
+	M3 - B        (1 SIM - Direct Drive) + encoder
 	Single Speed Gearboxes  8 1/2 fps?
         
         Robot Frame: 26" x 32"
