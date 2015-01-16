@@ -3,9 +3,9 @@
 ### Autonomous Mode
 * Starting Location  - select from map
 * Robot to AutoZone? y/n
-* Yellow Totes to Auto Zone? 0-3
-* Stacked Totes to Auto Zone? 0-3
-* Recycle Bins to Auto Zone? 0-3
+* Yellow Totes to Auto Zone? 0-3 succeeded 0-3 failed
+* Stacked Totes to Auto Zone? succeeded/failed/did not attempt
+* Recycle Bins to Auto Zone? 0-3 succeeded 0-3 failed
 
 
 
