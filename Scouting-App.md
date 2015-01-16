@@ -21,17 +21,17 @@ Capabilities:
 
 Human Player
 * Driver Skill? 0-5 [ 0=crappy -- 5=awesome ]
-* Delivers Bins from Chute? <talley>
+* Delivers Bins from Chute? [talley] / Speed [slow > 5sec -- average -- fast < 2 sec]
 * Delivers Litter from Chute?
 * Throws Litter to opposite field? 
 
 
 Number of Stacks: 
-* 2 stacks: <talley> succeeded / <talley> failed / <talley> knocked over / Bin Placed <talley> success /<talley> Attempts
-* 3 stacks: <talley> succeeded / <talley> failed / <talley> knocked over / Bin Placed <talley> success /<talley> Attempts
-* 4 stacks: <talley> succeeded / <talley> failed / <talley> knocked over / Bin Placed <talley> success /<talley> Attempts
-* 5 stacks: <talley> succeeded / <talley> failed / <talley> knocked over / Bin Placed <talley> success /<talley> Attempts
-* 6 stacks: <talley> succeeded / <talley> failed / <talley> knocked over / Bin Placed <talley> success /<talley> Attempts
+* 2 stacks: [talley] succeeded / [talley] failed / [talley] knocked over / Bin Placed [talley] success /[talley] Attempts
+* 3 stacks: [talley] succeeded / [talley] failed / [talley] knocked over / Bin Placed [talley] success /[talley] Attempts
+* 4 stacks: [talley] succeeded / [talley] failed / [talley] knocked over / Bin Placed [talley] success /[talley] Attempts
+* 5 stacks: [talley] succeeded / [talley] failed / [talley] knocked over / Bin Placed [talley] success /[talley] Attempts
+* 6 stacks: [talley] succeeded / [talley] failed / [talley] knocked over / Bin Placed [talley] success /[talley] Attempts
 	
 Litter:
 
