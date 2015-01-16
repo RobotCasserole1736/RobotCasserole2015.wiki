@@ -1,33 +1,38 @@
 ## Scouting App
 
+### Robot Design
+Robot Style:
+* Drivetrain style? 
+
+Capabilities:
+* Picks up totes?
+* Stacks totes? Levels: 0-6
+* Picks up bins?
+
 ### Autonomous Mode
 * Starting Location  - select from map
 * Robot to AutoZone? y/n
-* Yellow Totes to Auto Zone? 0-3 succeeded 0-3 failed
-* Stacked Totes to Auto Zone? succeeded/failed/did not attempt
-* Recycle Bins to Auto Zone? 0-3 succeeded 0-3 failed
-
-
+* Yellow Totes to Auto Zone? 0-3 succeeded / 0-3 failed
+* Stacked Totes? succeeded (3 scored)/failed (<3 no score) /did not attempt
+* Recycle Bins to Auto Zone? 0-3 succeeded / 0-3 failed
+* pulled recycle bins from step? 0-4 succeeded / 0-4 failed / no attempt
 
 ### TeleOp Mode
-Totes:
-* Picks up totes?
-* Stacks totes? Levels: 0-6
+
+Human Player
+* Driver Skill? 0-5 [ 0=crappy -- 5=awesome ]
+* Delivers Bins from Chute? <talley>
+* Delivers Litter from Chute?
+* Throws Litter to opposite field? 
+
 
 Number of Stacks: 
-* 2 stacks: 0-12
-* 3 stacks: 0-12
-* 4 stacks: 0-12
-* 5 stacks: 0-12
-* 6 stacks: 0-12
+* 2 stacks: <talley> succeeded / <talley> failed / <talley> knocked over / Bin Placed <talley> success /<talley> Attempts
+* 3 stacks: <talley> succeeded / <talley> failed / <talley> knocked over / Bin Placed <talley> success /<talley> Attempts
+* 4 stacks: <talley> succeeded / <talley> failed / <talley> knocked over / Bin Placed <talley> success /<talley> Attempts
+* 5 stacks: <talley> succeeded / <talley> failed / <talley> knocked over / Bin Placed <talley> success /<talley> Attempts
+* 6 stacks: <talley> succeeded / <talley> failed / <talley> knocked over / Bin Placed <talley> success /<talley> Attempts
 	
-Bins:
-
-* Picks up bins?
-* Place bins on tote stacks? Level 0-6
-* Placed bins: 0-7
-
-
 Litter:
 
 * Litter in landfill @ end of match: 0-10
