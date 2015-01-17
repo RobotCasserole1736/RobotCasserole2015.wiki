@@ -6,3 +6,15 @@
 | Robot Radio | 10.17.36.1 | Gets info real good |
 | Axis Network Cam 1 | 10.17.36.11 | Nice-looking one |
 | Axis Network Cam 2 | 10.17.36.12 | Nasty-looking one|
+
+**Axis Network Cameras Passwords and Settings**
+After entering IP address into internet browser, log on using one of the two accounts: (they are both administrators)
+* User = root Pass = admin
+* User = FRC  Pass = FRC
+
+For 2015, the following settings have been chosen:
+* MJPEG image stream
+* 320x240 resolution
+* Compression factor of 80
+* Limit to 15 frames per second
+These are lower than those recommended by FRC since we are using two cameras.
