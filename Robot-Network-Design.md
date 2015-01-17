@@ -17,4 +17,5 @@ For 2015, the following settings have been chosen:
 * 320x240 resolution
 * Compression factor of 80
 * Limit to 15 frames per second
+
 These are lower than those recommended by FRC since we are using two cameras.
