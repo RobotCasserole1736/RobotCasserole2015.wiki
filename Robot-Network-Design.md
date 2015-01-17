@@ -21,7 +21,7 @@ For 2015, the following settings have been chosen:
 These are lower than those recommended by FRC since we are using two cameras.
 
 
-**Cisco Test Router Config info***
+**Cisco Test Router Config info**
 
 The black Cisco/Linksys WRT160N Test router is used by the programming team for testing.
 It is configured for a fixed IP address and will provide DHCP services for IP's 10.17.36.100 through .149
