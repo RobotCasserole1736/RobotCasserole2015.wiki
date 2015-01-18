@@ -15,4 +15,16 @@ Since wheel sets (A, D) and (C, E) are tied together to a single gearbox, we wil
 
 ![RobotFBD](http://i.imgur.com/CJ0DDhM.jpg)
 
-As seen here, 
+As seen here, wheel set (A, D) has been combined into motor command M1, (C, E) has been combined to M2, and B is tied to M3. A positive motor command on any of M1, M2, and M3 will exert a force in the illustrated direction.
+
+Different combinations of M1, M2, and M3 can induce non-zero forces in any direction. In addition, the fact that all forces act off the center of mass allows for rotation.
+
+Running any single motor in forward or reverse will yield the following motions:
+
+* +M1 = Forward traversal, clockwise rotation
+* -M1 = Reverse traversal, counter-clockwise rotation
+* +M2 = Forward traversal, counter-clockwise rotation
+* -M2 = Reverse traversal, clockwise rotation
+* +M3 = Right traversal, clockwise rotation
+* -M3 = Left traversal, counter-clockwise rotation
+
