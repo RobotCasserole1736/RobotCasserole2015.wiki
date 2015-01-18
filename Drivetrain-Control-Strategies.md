@@ -28,3 +28,8 @@ Running any single motor in forward or reverse will yield the following motions:
 * +M3 = Right traversal, clockwise rotation
 * -M3 = Left traversal, counter-clockwise rotation
 
+It is assumed that the net motion of the robot is equal to the sum of the net induced motions of all motors.
+
+For example, Forward M1 produces forward traversal and clockwise rotation. Negative M2 produces reverse traversal, and clockwise rotation. If we command both positive M1 and negative M2, the forward and reverse traversals will cancel, while the clockwise rotation will add. Therefore, we expect little forward/reverse motion, but much clockwise rotation. 
+
+In the above example, the implication for control strategies is that if we wish to achieve clockwise rotation, one method to do so is to apply positive M1 and negative M2. The general design of our control strategies is to map any desired motion into motor commands. 
