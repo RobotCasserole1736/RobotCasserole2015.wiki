@@ -43,24 +43,22 @@ We star by positioning an axis over the robot, and define all angles according t
 We then define variables as follows:
 
 * M1-M3 = Controllable motor outputs
-
-![alpha](http://imgur.com/hz9ljsA) = Actual angle from the robot 0 degree line to some line parallel with the field centerline.
-
+* ![alpha](http://imgur.com/hz9ljsA.png) = Actual angle from the robot 0 degree line to some line parallel with the field centerline.
   * Derived from gyro sensor
-* ![theta](http://imgur.com/VH5pEIN) = desired angle from the robot 0 degree axis to some line parallel with the field centerline. 
+* ![theta](http://imgur.com/VH5pEIN.png) = desired angle from the robot 0 degree axis to some line parallel with the field centerline. 
   * Derived from adding up all previous and current values of the driver's right joystick, and multiplying by some constant to control maximum rotation rate.
-* ![phi](http://imgur.com/ynMZdEG) = Desired angle of travel with respect to the robot's reference axis
+* ![phi](http://imgur.com/ynMZdEG.png) = Desired angle of travel with respect to the robot's reference axis
   * Derived from driver's left joystick angle
-* ![v](http://imgur.com/iBNCnvI) = Desired robot speed
+* ![v](http://imgur.com/iBNCnvI.png) = Desired robot speed
   * Derived from how far the driver's left joystick is pushed away from the center position (in any direction)
 
 ## Derivation ##
 
 We assume there are three components of motion to consider for our drivetrain:
 
-1* Effort required to traverse in a given direction
-2* Effort required to rotate in a given direction
-3* Effort required to counteract unwanted rotation during traversal
+*1 Effort required to traverse in a given direction
+*2 Effort required to rotate in a given direction
+*3 Effort required to counteract unwanted rotation during traversal
 
 1 will be a function of the desired velocity, and the desired angle of travel. 
 
