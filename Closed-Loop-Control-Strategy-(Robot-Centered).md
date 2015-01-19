@@ -38,7 +38,7 @@ Be sure to review the [drivetrain model](https://github.com/RobotCasserole1736/R
 
 We star by positioning an axis over the robot, and define all angles according to this axis:
 
-![robot axis](http://i.imgur.com/16n7fwH.jpg)
+![Robot Axis](http://i.imgur.com/IY81akd.jpg)
 
 We then define variables as follows:
 
@@ -56,9 +56,9 @@ We then define variables as follows:
 
 We assume there are three components of motion to consider for our drivetrain:
 
-*1 Effort required to traverse in a given direction
-*2 Effort required to rotate in a given direction
-*3 Effort required to counteract unwanted rotation during traversal
+* 1 Effort required to traverse in a given direction
+* 2 Effort required to rotate in a given direction
+* 3 Effort required to counteract unwanted rotation during traversal
 
 1 will be a function of the desired velocity, and the desired angle of travel. 
 
