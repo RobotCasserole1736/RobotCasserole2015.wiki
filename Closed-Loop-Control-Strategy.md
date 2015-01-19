@@ -32,6 +32,6 @@ In the context of the 2015 robot, the inputs and outputs are as follows:
 
 To properly leverage PID control, a more general derivation of the mapping from driver input and sensor input to motor outputs is required.
 
-![img](http://bit.ly/12JIMcs)
+![img](http://bit.ly/13HXKyD)
 
 
