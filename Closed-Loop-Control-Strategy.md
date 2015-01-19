@@ -1,9 +1,9 @@
-### Background ###
+# Background #
 Closed loop control allows the robot to control itself, responding to external influence without requiring driver input. In the context of the 2015 robot, closed loop control will be used to maintain the robot at a given pose angle (orientation of robot with respect to the field). 
 
 A standard PID controller will be used to correct for errors between the desired robot pose angle (from driver input) and the actual pose angle (from gyro sensor).
 
-### PID Control Theory ###
+# PID Control Theory #
 A PID controller is a flexible algorithm which, after proper tuning, converts an error between an actual and desired measurement to a control effort which will correct for that error. A properly tuned PID can quickly correct for sudden changes in the error, as well as small errors that exist in steady-state.
 
 PID stands for Proportional, Integral, Derivative controller. Its output is computed by taking the sum of three terms:
@@ -28,7 +28,7 @@ In the context of the 2015 robot, the inputs and outputs are as follows:
 * Control = Amount of angle correctional effort required to eliminate the angle error
   * Will have to be mapped to motor values to achieve proper rotation
 
-### Robot-Centric Control Derivation ###
+# Robot-Centric Control Derivation #
 
 To properly leverage PID control, a more general derivation of the mapping from driver input and sensor input to motor outputs is required.
 
