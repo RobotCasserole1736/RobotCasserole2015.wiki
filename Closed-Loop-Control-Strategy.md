@@ -43,7 +43,9 @@ We star by positioning an axis over the robot, and define all angles according t
 We then define variables as follows:
 
 * M1-M3 = Controllable motor outputs
-* ![alpha](http://imgur.com/hz9ljsA) = Actual angle from the robot 0 degree line to some line parallel with the field centerline.
+
+![alpha](http://imgur.com/hz9ljsA) = Actual angle from the robot 0 degree line to some line parallel with the field centerline.
+
   * Derived from gyro sensor
 * ![theta](http://imgur.com/VH5pEIN) = desired angle from the robot 0 degree axis to some line parallel with the field centerline. 
   * Derived from adding up all previous and current values of the driver's right joystick, and multiplying by some constant to control maximum rotation rate.
