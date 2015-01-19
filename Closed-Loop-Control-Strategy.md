@@ -32,6 +32,21 @@ In the context of the 2015 robot, the inputs and outputs are as follows:
 
 To properly leverage PID control, a more general derivation of the mapping from driver input and sensor input to motor outputs is required.
 
-![img](http://www.sciweavers.org/upload/Tex2Img_1421698679/render.png)
+Be sure to review the [drivetrain model](https://github.com/RobotCasserole1736/RobotCasserole2015/wiki/Drivetrain-Theoretical-Model) for information on the robot physical configuration.
+
+
+
+We star by positioning an axis over the robot, and define all angles according to this axis:
+
+![robot axis](http://i.imgur.com/16n7fwH.jpg)
+
+We then define variables as follows:
+
+* M1-M3 = Controllable motor outputs
+* [alpha](http://www.sciweavers.org/upload/Tex2Img_1421699014/render.png) = Actual angle from the robot 0 degree line to some line parallel with the field centerline.
+  * Derived from gyro sensor
+* [phi](http://www.sciweavers.org/tex2img.php?eq=%5Calpha&bc=White&fc=Black&im=gif&fs=12&ff=arev&edit=0) = Desired angle of travel with respect to the robot's reference axis
+  * Derived from driver's left joystick
+
 
 
