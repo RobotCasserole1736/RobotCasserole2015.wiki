@@ -34,7 +34,7 @@ To properly leverage PID control, a more general derivation of the mapping from 
 
 Be sure to review the [drivetrain model](https://github.com/RobotCasserole1736/RobotCasserole2015/wiki/Drivetrain-Theoretical-Model) for information on the robot physical configuration.
 
-
+## Definitions ##
 
 We star by positioning an axis over the robot, and define all angles according to this axis:
 
@@ -43,14 +43,37 @@ We star by positioning an axis over the robot, and define all angles according t
 We then define variables as follows:
 
 * M1-M3 = Controllable motor outputs
-* ![alpha](http://www.sciweavers.org/tex2img.php?eq=%5Calpha&bc=White&fc=Black&im=gif&fs=12&ff=arev&edit=0) = Actual angle from the robot 0 degree line to some line parallel with the field centerline.
+* ![alpha](http://imgur.com/hz9ljsA) = Actual angle from the robot 0 degree line to some line parallel with the field centerline.
   * Derived from gyro sensor
-* ![theta](http://www.sciweavers.org/tex2img.php?eq=%5Ctheta%0A&bc=White&fc=Black&im=gif&fs=12&ff=arev&edit=0) = desired angle from the robot 0 degree axis to some line parallel with the field centerline. 
+* ![theta](http://imgur.com/VH5pEIN) = desired angle from the robot 0 degree axis to some line parallel with the field centerline. 
   * Derived from adding up all previous and current values of the driver's right joystick, and multiplying by some constant to control maximum rotation rate.
-* ![phi](http://www.sciweavers.org/tex2img.php?eq=%5Cphi%0A&bc=White&fc=Black&im=gif&fs=12&ff=arev&edit=0) = Desired angle of travel with respect to the robot's reference axis
+* ![phi](http://imgur.com/ynMZdEG) = Desired angle of travel with respect to the robot's reference axis
   * Derived from driver's left joystick angle
-* ![v](http://www.sciweavers.org/tex2img.php?eq=v%0A&bc=White&fc=Black&im=gif&fs=12&ff=arev&edit=0) = Desired robot speed
+* ![v](http://imgur.com/iBNCnvI) = Desired robot speed
   * Derived from how far the driver's left joystick is pushed away from the center position (in any direction)
 
+## Derivation ##
 
+We assume there are three components of motion to consider for our drivetrain:
 
+1* Effort required to traverse in a given direction
+2* Effort required to rotate in a given direction
+3* Effort required to counteract unwanted rotation during traversal
+
+1 will be a function of the desired velocity, and the desired angle of travel. 
+
+2 will be a function of the required error corrective effort. This effort is calculated by the PID algorithm, and is a function of the error between desired and actual angle.
+
+3 Will also be a function of the desired velocity and desired angle of travel.
+
+Note that, for a very good PID algorithm, component 3 may not be required, as the PID algorithm would handle correcting for the unwanted error. However, since the PID does not take input from the desired velocity or angle of travel, all traversal will induce non-zero error at first. To help out the closed loop algorithm, we introduce component three so that, if properly configured, very little to no error in pose angle will be introduced by sideways traversal.
+
+With all sign conventions defined, we now can define the control equations:
+
+![closed loop control eqns](http://i.imgur.com/sf0QgoB.png)
+
+As seen above, we have introduced four new tuning constants, K1-K4.
+
+* K1 and K2 determine the mapping from PID corrective effort to motor values. 
+  * For tuning, they should start at 1, and adjusted only if there is a mechanical difference between the two sides of the drivetrain
+* K3 and K4 determine the amount of corrective effort exerted when attempting to traverse sideways. They should be set to the same as the tuned values from open loop control
