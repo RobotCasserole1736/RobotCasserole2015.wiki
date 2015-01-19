@@ -45,8 +45,12 @@ We then define variables as follows:
 * M1-M3 = Controllable motor outputs
 * ![alpha](http://www.sciweavers.org/tex2img.php?eq=%5Calpha&bc=White&fc=Black&im=gif&fs=12&ff=arev&edit=0) = Actual angle from the robot 0 degree line to some line parallel with the field centerline.
   * Derived from gyro sensor
+* ![theta](http://www.sciweavers.org/tex2img.php?eq=%5Ctheta%0A&bc=White&fc=Black&im=gif&fs=12&ff=arev&edit=0) = desired angle from the robot 0 degree axis to some line parallel with the field centerline. 
+  * Derived from adding up all previous and current values of the driver's right joystick, and multiplying by some constant to control maximum rotation rate.
 * ![phi](http://www.sciweavers.org/tex2img.php?eq=%5Cphi%0A&bc=White&fc=Black&im=gif&fs=12&ff=arev&edit=0) = Desired angle of travel with respect to the robot's reference axis
-  * Derived from driver's left joystick
+  * Derived from driver's left joystick angle
+* ![v](http://www.sciweavers.org/tex2img.php?eq=v%0A&bc=White&fc=Black&im=gif&fs=12&ff=arev&edit=0) = Desired robot speed
+  * Derived from how far the driver's left joystick is pushed away from the center position (in any direction)
 
 
 
