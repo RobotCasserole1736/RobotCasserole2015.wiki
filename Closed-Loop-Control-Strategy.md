@@ -43,9 +43,9 @@ We star by positioning an axis over the robot, and define all angles according t
 We then define variables as follows:
 
 * M1-M3 = Controllable motor outputs
-* [alpha](http://www.sciweavers.org/upload/Tex2Img_1421699014/render.png) = Actual angle from the robot 0 degree line to some line parallel with the field centerline.
+* [alpha](http://www.sciweavers.org/tex2img.php?eq=%5Calpha&bc=White&fc=Black&im=gif&fs=12&ff=arev&edit=0) = Actual angle from the robot 0 degree line to some line parallel with the field centerline.
   * Derived from gyro sensor
-* [phi](http://www.sciweavers.org/tex2img.php?eq=%5Calpha&bc=White&fc=Black&im=gif&fs=12&ff=arev&edit=0) = Desired angle of travel with respect to the robot's reference axis
+* [phi](http://www.sciweavers.org/tex2img.php?eq=%5Cphi%0A&bc=White&fc=Black&im=gif&fs=12&ff=arev&edit=0) = Desired angle of travel with respect to the robot's reference axis
   * Derived from driver's left joystick
 
 
