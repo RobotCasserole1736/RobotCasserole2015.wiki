@@ -82,7 +82,7 @@ Experimenting with the drivetrain has shown that the robot angle lags the desire
 
 With all sign conventions defined, we now can define the control equations:
 
-![closed loop control eqns](http://i.imgur.com/sf0QgoB.png)
+![M1Eqn][http://latex.codecogs.com/gif.latex?M_{1} = v*sin(90^o - \phi) - K_{1}*PID(\alpha - \phi) - K_{3}*v*sin(\phi) + K_{5}*RJOY_{X} \\]
 
 As seen above, we have introduced four new tuning constants, K1-K4.
 * K1 and K2 impact how much the PIDF control effort goes into the left/right motors. 
