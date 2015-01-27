@@ -68,12 +68,25 @@ We assume there are three components of motion to consider for our drivetrain:
 
 Note that, for a very good PID algorithm, component 3 may not be required, as the PID algorithm would handle correcting for the unwanted error. However, since the PID does not take input from the desired velocity or angle of travel, all traversal will induce non-zero error at first. To help out the closed loop algorithm, we introduce component three so that, if properly configured, very little to no error in pose angle will be introduced by sideways traversal.
 
+Experimenting with the drivetrain has shown that the robot angle lags the desired angle by an observable amount. This causes difficulty in the driver's ability to accurately position the robot. There have been a few suggested remedies. These should be tried in order:
+* 1 Add non-zero Feed-Forward to the PID loop.
+  * 'Feed-Forward' adds some amount of the control effort (not the error) directly to the output
+  * We will feed forward the driver's right joystick X axis
+  * This is desirable since we know apriori that when the stick is pushed in some direction, the robot should rotate in that direction
+  * The feed-forward acts as an "assist" to the PID algorithm to correct for known changes in setpoint
+* 2 When driver right stick returns to center, set setpoint to current gyro reading
+  * Drivers tend to stop rotation once the robot is positioned properly. 
+  * If the robot position lags the setpoint, the setpoint will always be too far ahead of where the driver wanted it.
+  * Resetting the setpoint will (hopefully) make control more intuitive
+* 3 If all else fails, disable the PID control during rotation, and re-initialize to zero-state after rotation is complete. 
+
 With all sign conventions defined, we now can define the control equations:
 
 ![closed loop control eqns](http://i.imgur.com/sf0QgoB.png)
 
 As seen above, we have introduced four new tuning constants, K1-K4.
+* K1 and K2 impact how much the PIDF control effort goes into the left/right motors. 
+  * They should both be 1, unless there is signifigant difference between the left/right gearboxes and wheels.
+* K3 and K4 determine the amount of corrective effort exerted when attempting to traverse sideways. 
+  * They should be set to the same as the tuned values from open loop control.
 
-* K1 and K2 determine the mapping from PID corrective effort to motor values. 
-  * For tuning, they should start at 1, and adjusted only if there is a mechanical difference between the two sides of the drivetrain
-* K3 and K4 determine the amount of corrective effort exerted when attempting to traverse sideways. They should be set to the same as the tuned values from open loop control
