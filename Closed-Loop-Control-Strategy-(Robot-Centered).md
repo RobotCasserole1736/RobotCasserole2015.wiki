@@ -82,7 +82,7 @@ Experimenting with the drivetrain has shown that the robot angle lags the desire
 
 With all sign conventions defined, we now can define the control equations:
 
-![M1Eqn](http://latex.codecogs.com/gif.latex?&space;M_{1}&space;=&space;v*sin(90^o&space;-&space;\phi)&space;-&space;K_{1}*PID(\alpha&space;-&space;\phi)&space;-&space;K_{3}*v*sin(\phi)&space;&plus;&space;K_{5}*RJOY_{X}&space;\\)
+![M1Eqn](http://latex.codecogs.com/gif.latex?&space;M_{1}&space;=&space;v*sin(90^o&space;-&space;\\phi)&space;-&space;K_{1}*PID(\\alpha&space;-&space;\\phi)&space;-&space;K_{3}*v*sin(\\phi)&space;&plus;&space;K_{5}*RJOY_{X})
 
 As seen above, we have introduced four new tuning constants, K1-K4.
 * K1 and K2 impact how much the PIDF control effort goes into the left/right motors. 
