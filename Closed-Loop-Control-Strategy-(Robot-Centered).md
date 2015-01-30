@@ -36,7 +36,7 @@ Be sure to review the [drivetrain model](https://github.com/RobotCasserole1736/R
 
 ## Definitions ##
 
-We star by positioning an axis over the robot, and define all angles according to this axis:
+We start by positioning an axis over the robot, and define all angles according to this axis:
 
 ![Robot Axis](http://i.imgur.com/IY81akd.jpg)
 
