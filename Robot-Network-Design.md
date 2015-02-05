@@ -14,9 +14,10 @@ After entering IP address into internet browser, log on using one of the two acc
 
 For 2015, the following settings have been chosen:
 * MJPEG image stream
-* 320x240 resolution
+* 320x240 resolution on .12, 640x480 on .11
 * Compression factor of 80 on .12, 40 on .11
 * White balance locked to "Fixed Fluorescent 1" on .11
+* Exposure set to 25 on .11
 * Limit to 15 frames per second
 
 These are lower than those recommended by FRC since we are using two cameras.
