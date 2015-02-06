@@ -57,4 +57,28 @@ When reading multiple bytes from the gyro, you have the option of causing the po
 
 It is only useful when reading consecutive registers in a short period of time. Without auto-increment, you would have to send "mem_addr, read, next mem_addr, read, next mem_addr, read," etc... But with auto-increment, you can instead just send "mem_addr, read, read, read, read, ..." See? You get your reads faster!
 
+In order to cause the gyro to auto-incriment its memory address pointer, you must set the MSB when requesting a memory address. Then subsequent reads will be produced from sequential slots in memory.
+
+    private static final int AUTO_INCRIMENT_REG_PTR_MASK = 0x80;
+
 ## WHOAMI Register ###
+
+The WHOAMI (who am I?) register contains some magic number that is always the same. This is useful because upon first connecting with the gyro, we can read this register, and compare it to this expected value. If they match, we can be very confident that we are actually talking with the gyro, and not some other device that got hooked up by accident.
+
+    private static final byte WHOAMI_EXPECTED = (byte) 0b11010011;
+
+### Implementation Details ###
+
+## Multithreading Design ##
+
+The API is designed to kick off a separate thread in the background. This is like a "separate program" which calls functions on our behalf, completely in the background. The difference is that the thread shares the same memory space with our main program.
+
+We must declare many variables as Volatile: 'Volatile' because it gets touched by multiple threads asynchronously. Volatile will tell the processor that every time it needs to use this variable, it MUST go fetch it from main system memory, and not use a cached value (since another thread may have updated it since the cached value was updated)
+
+## Initial Zero-motion-Offset Value Determination ##
+
+When we start up the robot, the gyro might not actually read zero when not moving. To estimate what this "stationary reading offset" is, we will just read the gyro a poop-ton of times right at startup. We assume since this occurs within a few seconds of turning on the robot and before autonomous or teleop starts, the robot will be still. Since the robot is still, we just average all the readings we take at startup and call that the "stationary reading offset". This constant defines how many readings to take. More will make the zero-offset more accurate but take longer at startup.
+
+## Gyro Value Tweaking ##
+
+
