@@ -67,6 +67,194 @@ The WHOAMI (who am I?) register contains some magic number that is always the sa
 
     private static final byte WHOAMI_EXPECTED = (byte) 0b11010011;
 
+# Integration and Other Math Things #
+
+"Integration" is a fancy schmancy calculus thing.
+ Integration is a fancy schmancy way of saying "summation"
+ Since this is a computer, we only deal with descrete time points.
+ Here's an easy way to visualize an integral:
+ Imagine we have some function of time (say, our gyro angular velocity, changing over time).
+ Here is some "artistic" ascii art of this:
+
+    |   (angular velocity in deg/s)
+    |   ^
+    |300|
+    |   |
+    |   |
+    |   |
+    |200|
+    |   |        -------------
+    |   |       /              \
+    |   |      /                \
+    |   |     /                  \
+    |100|-----                    \
+    |   |                          \
+    |   |                           `~~~~~~~~~~~~~~~~~~~~
+    |   |
+    |   +-----+-------+-------+-------+-------+-------+------> (time (sec))
+    |         1       2       3       4       5       6
+    |
+
+
+ Notice how the angular velocity starts off at about 100 deg/s, goes up to like 180ish, 
+ then back down to 50, more or less.
+
+ For reasons that are remarkably uninteresting, unless you freakin love math, 
+ the "Integral of gyro angular velocity" over some period of time is equal
+ to the area of the space bounded by the time axis, the curve, and the range of
+ time in question.
+ 
+ For example, given the above curve, the Integral of our gyro angular velocity
+ from 1 second to 2 seconds can be calculated by figuring out the area 
+ "shaded in" with the character "%":
+
+    |   (angular velocity in deg/s)
+    |   ^
+    |300|
+    |   |
+    |   |
+    |   |
+    |200|
+    |   |        -------------
+    |   |       /%%%%%%        \
+    |   |      /%%%%%%%         \
+    |   |     /%%%%%%%%          \
+    |100|-----%%%%%%%%%           \
+    |   |     %%%%%%%%%            \
+    |   |     %%%%%%%%%             `~~~~~~~~~~~~~~~~~~~~
+    |   |     %%%%%%%%% 
+    |   +-----+-------+-------+-------+-------+-------+------> (time (sec))
+    |         1       2       3       4       5       6
+    |
+ 
+Judging roughly by the numbers involved, the height of that shaded area is about
+ 180ish, and its width is 1, so the integral is around 180. This is how you calculate
+ integrals.
+
+ Because physics, the Integral of Angular Velocity is Angle.
+
+ We read angular velocity at regular intervals from the gyroscope.
+ Getting those values is the multithreaded part of this software is supposed to do.
+ Then we must integrate them to figure out the angle.
+
+ There is one problem, probably one you won't deal with in your Calc 1 course.
+
+ The issue is that when we read the values from the gyro, we only know the angular
+ velocity at discrete, non-continuous points in time. We must assume something about what
+ the angular velocity does IN BETWEEN our readings in order to actually calculate an integral
+
+    |
+    |   (angular velocity in deg/s)
+    |   ^
+    |300|
+    |   |
+    |   |
+    |   |
+    |200|     0 <- Known sample from gyro
+    |   |     |
+    |   |     |
+    |   |     |
+    |   |     |         <what happens here???>
+    |100|     |       
+    |   |     |
+    |   |     |                                       0 <- Known sample from gyro
+    |   |     |                                       |
+    |   +-----+---------------------------------------+------> (time (samples))
+    |         1                                       2
+
+ There are a number of ways to do this. 
+
+ The easiest thing to do is assume that between our samples, the velocity just goes
+ in a straight line from point to point. We forget for a moment what the line actually
+ looks like, and just assume it's a line. This produces some nice results:
+
+ This means that the integral between any two points is just the area of a 
+ trapezoid. This area is just 
+
+    (height_1 + height_2)/2 * base.
+
+ (Base = time between samples, height_1 = prev sample, height_2 = current sample)
+
+    |   (angular velocity in deg/s)
+    |   ^
+    |300|
+    |   |
+    |   |
+    |   |
+    |200|     0 <- Known sample from gyro
+    |   |     |\
+    |   |     | \
+    |   |     |  \  <-assumed linear line between samples
+    |   |     |   \     
+    |100|     |    \   
+    |   |     |int- \
+    |   |     |egral 0 <- Known sample from gyro
+    |   |     |here  |
+    |   +-----+------+------> (time (samples))
+    |         1      2     
+    |
+
+ If we do this for every new sample and keep adding up the integrals, we will
+ ideally arrive at the current angle. Note this is a summation. Aka an integrall.
+ 
+ Integral = summation of things. In this case, trapezoids.
+
+ However, we can probably do better. If we have THREE points, we can instead assume
+ that a PARABOLA exists between the three samples. As you may or may not know, this is 
+ possible because any three points can be used to define a parabola. 
+
+
+    |   (angular velocity in deg/s)
+    |   ^
+    |300|
+    |   |
+    |   |
+    |   |
+    |200|     0 <- Known samples from gyro
+    |   |     |\          |
+    |   |     | |         |         0 <- Known sample from gyro
+    |   |     |  \        |       / |
+    |   |     |   \       |      /  |
+    |100|     |    --     V    --   |  <- Assumed parabola between three samples
+    |   |     |      \        /     |
+    |   |     |       ----0---      |      
+    |   |     | Integral  |   here  |
+    |   +-----+-----------+---------+------> (time (samples))
+    |         1           2         3
+    |
+
+ That is some really confusing ascii art. None the less.
+ The bottom line is that the geometry gets really intense after this to calculate area.
+ Unless you freakin love math, don't bother to do it yourself. Look it up on wikipedia instead!
+
+ Turns out some chump named "Simpson" (Homer? maybe?) did the math already for you, and determined
+ that the are under the curve is calculated by a handy formula:
+
+    Integral = (time between sample 1 and 3)/6 * (sample_1 + 4*sample_2 + sample_3)
+
+ The disadvantage here is that after each integral calculation, we need to wait for two new samples
+ before we can do another integral calculation. This might slow down the reading. However, for our high sample rate, we'll probably be fine.
+ Addionally, Simpson's method assumes that the time between sample_1 and sample_2 is about the same as the time
+ between sample_2 and sample_3. If this is not true, Simpson's method produces lots of error :(
+
+ In this case, our integration is still a sum. Except here, it's a sum of small regions where
+ one boundary happens to be a parabola.
+
+ You can switch between these two implementations by choosing 1 or 0 for the below variable. 
+ 1 (Simpson's method) seems to be more accurate, so I'd keep it there for now unless the reading
+ lags too much.
+
+
+
+### On how we determine the Time between Samples ###
+To accurately determine the angle, we need to know precisely how much time elapsed from the last time we read the gyro to the current time we read the gyro. We will use the built in java
+
+    System.nanoTime() 
+
+which returns the time the program has been running in nanoseconds (very accurate! yay!). We will mark the time at the start of each periodic loop, and store the previous start time in this variable. To figure out the time between samples, we just subtract the previous time reading from the current one. This variable will store the old value.
+
+## Time between reads ##
+
 # Implementation Details #
 
 ## How to Convert a Gyro Reading to a Meaningful Physical Value ##
