@@ -253,8 +253,6 @@ To accurately determine the angle, we need to know precisely how much time elaps
 
 which returns the time the program has been running in nanoseconds (very accurate! yay!). We will mark the time at the start of each periodic loop, and store the previous start time in this variable. To figure out the time between samples, we just subtract the previous time reading from the current one. This variable will store the old value.
 
-## Time between reads ##
-
 # Implementation Details #
 
 ## How to Convert a Gyro Reading to a Meaningful Physical Value ##
