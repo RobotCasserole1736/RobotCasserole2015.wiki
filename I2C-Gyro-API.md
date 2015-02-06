@@ -37,4 +37,24 @@ http://en.wikipedia.org/wiki/I%C2%B2C
 * You must look at the Datasheet of the slave chip in order to figure out what each register address in the slave device represents.
 * The registers will usually represent things like configuration (eg, write "10001000 to enable the device and set its sample rate") or important data (eg, "the current rotational velocity in radians/sec")
 * Our Gyro's datasheet can be found at: http://dlnmh9ip6v2uc.cloudfront.net/datasheets/Sensors/Gyros/3-Axis/CD00265057.pdf
+
+***
+
 **READ THE DATASHEET!!!! ALL OF IT!!!!! ALWAYS!!!!!1!!!!**
+
+***
+### Gyro Setup Details ###
+
+## Gyro Address Setup ###
+
+Our Gyro actually can have two addresses, you switch between them by applying Vcc or Gnd to the "SDO" pin on the gyro breakout board. This is so you could have two gyros on the same I2C line, and be able to talk to the independently. We assume SDO is grounded, which makes our I2C address
+
+    private static final int I2C_ADDR = 0b01101000; 
+
+## Auto Address Increment ##
+
+When reading multiple bytes from the gyro, you have the option of causing the pointer into the gyro's memory registers to "auto-increment". This means that after each read, the pointer will be moved to point to the next register. This means that the communication can occur almost twice as fast. 
+
+It is only useful when reading consecutive registers in a short period of time. Without auto-increment, you would have to send "mem_addr, read, next mem_addr, read, next mem_addr, read," etc... But with auto-increment, you can instead just send "mem_addr, read, read, read, read, ..." See? You get your reads faster!
+
+## WHOAMI Register ###
