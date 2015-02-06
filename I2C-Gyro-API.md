@@ -1,7 +1,7 @@
-### Introduction ###
+# Introduction #
 We tried to use the KOP gyro. Unfortunately, although accurate, there was a lot of lag between a change in angle and registering it in the RoboRio. In addition, the gyro could only read up to 250 deg/sec, which was a major limitation. As a result, we decided to use a more expensive gyro, the L3G4200D (https://www.sparkfun.com/products/10612). This gyro communicates over I2C, so we needed to develop a new API. Although libraries do exist, a more "homebrewed" approach was taken for learning and to make sure it performed exactly as needed.
 
-### Background on I2C ###
+# Background on I2C #
 For a brief primer on what "I2C" is, check out SparkFun's tutorial:
 https://learn.sparkfun.com/tutorials/i2c
 
@@ -43,9 +43,9 @@ http://en.wikipedia.org/wiki/I%C2%B2C
 **READ THE DATASHEET!!!! ALL OF IT!!!!! ALWAYS!!!!!1!!!!**
 
 ***
-### Gyro Setup Details ###
+# Gyro Setup Details #
 
-## Gyro Address Setup ###
+## Gyro Address Setup ##
 
 Our Gyro actually can have two addresses, you switch between them by applying Vcc or Gnd to the "SDO" pin on the gyro breakout board. This is so you could have two gyros on the same I2C line, and be able to talk to the independently. We assume SDO is grounded, which makes our I2C address
 
@@ -67,7 +67,18 @@ The WHOAMI (who am I?) register contains some magic number that is always the sa
 
     private static final byte WHOAMI_EXPECTED = (byte) 0b11010011;
 
-### Implementation Details ###
+# Implementation Details #
+
+## How to Convert a Gyro Reading to a Meaningful Physical Value ##
+The gyro has only 16 bits to represent the rotational velocity. But you can configure the sensitivity of the gyro to measure up to 200, 500, or 2000 degrees/sec. The gyro attempts to map these ranges to the 16 bits. Remember that a 16 bit number can only represent 2^16 different things, so increasing the deg/sec setting makes you have a coarser granularity per bit.
+
+None of that is really important cuz we NEED the gyro fixed at 2000 deg/s
+
+So don't worry about that first paragraph. yah...
+
+This 0.07 number is just a constant that comes from the sensor datasheet. It tells you how to convert from a sensor reading in raw bits to a meaningful physical value.
+
+    private static final double degPerSecPerLSB = 0.07;
 
 ## Multithreading Design ##
 
@@ -80,5 +91,18 @@ We must declare many variables as Volatile: 'Volatile' because it gets touched b
 When we start up the robot, the gyro might not actually read zero when not moving. To estimate what this "stationary reading offset" is, we will just read the gyro a poop-ton of times right at startup. We assume since this occurs within a few seconds of turning on the robot and before autonomous or teleop starts, the robot will be still. Since the robot is still, we just average all the readings we take at startup and call that the "stationary reading offset". This constant defines how many readings to take. More will make the zero-offset more accurate but take longer at startup.
 
 ## Gyro Value Tweaking ##
+
+### Deadzone ###
+
+Just like the joysticks, the gyro can use a deadzone for improved accuracy while sitting still.
+
+If gyro reading is less than this, assume it's actually zero. This needs to be very small, as even small gyro values will add up to the angle. Making this more than zero will help reduce the effects of noise in the gyro reading, but also technically reduces angle accuracy by a lot if this is too big. Trial and Error (and sweat, blood, and tears) determined that 0.1 seems to work as a good deadzone. If the gyro seems like it's drifting in angle measurement, increase this a bit. If the angle is not correct during rotation, reduce this.
+
+### Gyro Max/Min Limits ###
+
+These are only for debugging purposes.
+
+It's just an arbitrary limit we set before we spit out warnings to the console to warn the developer the angle is no longer accurate, due to the output of the gyro saturating.
+
 
 
