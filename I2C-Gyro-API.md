@@ -130,11 +130,11 @@ It's just an arbitrary limit we set before we spit out warnings to the console t
 
 When reading values from the "outside world", it is common practice to filter them. This is because all signals from the real world contain noise.
 
-   observed_value = data + noise
+    observed_value = data + noise
 
 or
 
-   gyro_reading = angular_velocity + small_random_numbers
+    gyro_reading = angular_velocity + small_random_numbers
 
 Although noise sometimes is useful, it will go unloved in our code. We desire only to work with the desired data. Therefore, we must remove the noise from the observed values we get from the gyroscope.
 
@@ -142,8 +142,9 @@ Sometimes the noise is small enough to ignore. Other times not.
 
 Sometimes the noise is small, but non-zero at all time. Other times, the noise is usually zero, but occasionally gets large and makes single readings very inaccurate.
 
-The former is called "Gaussian" noise, and the latter is called "Shot" noise. A low-pass filter is good for getting rid of Gaussian noise. A low-pass filter has been implemented in the API. A median filter is good for getting rid of Shot noise. A median filter has also been impemented int he API.
+The former is called "Gaussian" noise, and the latter is called "Shot" noise. A low-pass filter is good for getting rid of Gaussian noise. A low-pass filter has been implemented in the API. A median filter is good for getting rid of Shot noise. A median filter has also been implemented in the API.
 
+The details of how such things work is lots of math. Don't worry too much about them, just know they exist if you need to get rid of noise.
 
 # Integration and Other Math Things #
 
@@ -332,4 +333,32 @@ To accurately determine the angle, we need to know precisely how much time elaps
     System.nanoTime() 
 
 which returns the time the program has been running in nanoseconds (very accurate! yay!). We will mark the time at the start of each periodic loop, and store the previous start time in this variable. To figure out the time between samples, we just subtract the previous time reading from the current one. This variable will store the old value.
+
+
+# Public Interface to Gyro API #
+
+This is probably the only part of this whole document you actually care about. Here is how to use the API:
+
+ ## Declaration ###
+
+The gyro must be declared as an object. Probably right after you start defining the Robot class:
+
+    I2CGyro my_gyro;
+
+Then, while initializing, call the constructor to set up the gyro and kick off periodic reading:
+
+    my_gyro = new I2CGyro();
+
+Be aware that this constructor will block until the gyro has been fully initialized. This might take a bit, as the initialization requires a couple hundred readings to determine the zero-offset of the gyro. The robot should also not be touched during this time period.
+
+## Reading Values ##
+
+There are two values which can be read from the gyro:
+
+    my_gyro.get_gyro_z();
+    my_gyro.get_gyro_angle(); 
+
+Both of these functions will return 'double'.
+
+Note that neither will actually force an I2C read of the gyro, all that happens in the background. These functions simply access private variables inside the API and return their current values.
 
