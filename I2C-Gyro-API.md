@@ -1,6 +1,33 @@
 # Introduction #
 We tried to use the KOP gyro. Unfortunately, although accurate, there was a lot of lag between a change in angle and registering it in the RoboRio. In addition, the gyro could only read up to 250 deg/sec, which was a major limitation. As a result, we decided to use a more expensive gyro, the L3G4200D (https://www.sparkfun.com/products/10612). This gyro communicates over I2C, so we needed to develop a new API. Although libraries do exist, a more "homebrewed" approach was taken for learning and to make sure it performed exactly as needed.
 
+# Public Interface to Gyro API #
+
+This might be the only part of the API you care about. That's ok. Here's how you use the gyro:
+
+## Declaration ##
+
+The gyro must be declared as an object. Probably right after you start defining the Robot class:
+
+    I2CGyro my_gyro;
+
+Then, while initializing, call the constructor to set up the gyro and kick off periodic reading:
+
+    my_gyro = new I2CGyro();
+
+Be aware that this constructor will block until the gyro has been fully initialized. This might take a bit, as the initialization requires a couple hundred readings to determine the zero-offset of the gyro. The robot should also not be touched during this time period.
+
+## Reading Values ##
+
+There are two values which can be read from the gyro:
+
+    my_gyro.get_gyro_z();
+    my_gyro.get_gyro_angle(); 
+
+Both of these functions will return 'double'.
+
+Note that neither will actually force an I2C read of the gyro, all that happens in the background. These functions simply access private variables inside the API and return their current values.
+
 # What the API has to do #
 
 The Gyro API is simple in function, but complex in execution.
@@ -333,32 +360,4 @@ To accurately determine the angle, we need to know precisely how much time elaps
     System.nanoTime() 
 
 which returns the time the program has been running in nanoseconds (very accurate! yay!). We will mark the time at the start of each periodic loop, and store the previous start time in this variable. To figure out the time between samples, we just subtract the previous time reading from the current one. This variable will store the old value.
-
-
-# Public Interface to Gyro API #
-
-This is probably the only part of this whole document you actually care about. Here is how to use the API:
-
- ## Declaration ###
-
-The gyro must be declared as an object. Probably right after you start defining the Robot class:
-
-    I2CGyro my_gyro;
-
-Then, while initializing, call the constructor to set up the gyro and kick off periodic reading:
-
-    my_gyro = new I2CGyro();
-
-Be aware that this constructor will block until the gyro has been fully initialized. This might take a bit, as the initialization requires a couple hundred readings to determine the zero-offset of the gyro. The robot should also not be touched during this time period.
-
-## Reading Values ##
-
-There are two values which can be read from the gyro:
-
-    my_gyro.get_gyro_z();
-    my_gyro.get_gyro_angle(); 
-
-Both of these functions will return 'double'.
-
-Note that neither will actually force an I2C read of the gyro, all that happens in the background. These functions simply access private variables inside the API and return their current values.
 
