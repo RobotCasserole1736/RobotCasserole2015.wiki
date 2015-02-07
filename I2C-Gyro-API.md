@@ -1,6 +1,19 @@
 # Introduction #
 We tried to use the KOP gyro. Unfortunately, although accurate, there was a lot of lag between a change in angle and registering it in the RoboRio. In addition, the gyro could only read up to 250 deg/sec, which was a major limitation. As a result, we decided to use a more expensive gyro, the L3G4200D (https://www.sparkfun.com/products/10612). This gyro communicates over I2C, so we needed to develop a new API. Although libraries do exist, a more "homebrewed" approach was taken for learning and to make sure it performed exactly as needed.
 
+# What the API has to do #
+
+The Gyro API is simple in function, but complex in execution.
+
+The Gyro API is responsible for a few things:
+
+* Setting up the RoboRio to communicate with the gyro over the digital communications bus, I2C
+* Sending initial settings to the gyro, so it will read _angular velocity_ properly.
+* Periodically reading the current angular velocity from the gyro 
+* Filter out noise in the angular velocity reading
+* Using the angular velocity to to calculate the current angle of the robot
+* Providing functions to access the current angular velocity and angle
+
 # Background on I2C #
 For a brief primer on what "I2C" is, check out SparkFun's tutorial:
 https://learn.sparkfun.com/tutorials/i2c
@@ -38,16 +51,25 @@ http://en.wikipedia.org/wiki/I%C2%B2C
 * The registers will usually represent things like configuration (eg, write "10001000 to enable the device and set its sample rate") or important data (eg, "the current rotational velocity in radians/sec")
 * Our Gyro's datasheet can be found at: http://dlnmh9ip6v2uc.cloudfront.net/datasheets/Sensors/Gyros/3-Axis/CD00265057.pdf
 
+## I2C and the RoboRIO ##
+
+The Gyro API leverages the built-in WIPLib I2C libraries. These libraries are in 
+ 
+    edu.wpi.first.wpilibj.I2C
+
+They handle all the low level setup on the RoboRio. Once an "i2c" object has been created, the RoboRio hardware port will be configured properly automatically, and the user has nice, convenent read() and write() functions to send and recieve bytes with the gyro.
+
 ***
 
 **READ THE DATASHEET!!!! ALL OF IT!!!!! ALWAYS!!!!!1!!!!**
 
 ***
+
 # Gyro Setup Details #
 
 ## Gyro Address Setup ##
 
-Our Gyro actually can have two addresses, you switch between them by applying Vcc or Gnd to the "SDO" pin on the gyro breakout board. This is so you could have two gyros on the same I2C line, and be able to talk to the independently. We assume SDO is grounded, which makes our I2C address
+Our Gyro actually can have two different I2C addresses, you switch between them by applying Vcc or Gnd to the "SDO" pin on the gyro breakout board. This is so you could have two gyros on the same I2C line, and be able to talk to the independently. We assume SDO is grounded, which makes our I2C address
 
     private static final int I2C_ADDR = 0b01101000; 
 
@@ -67,7 +89,65 @@ The WHOAMI (who am I?) register contains some magic number that is always the sa
 
     private static final byte WHOAMI_EXPECTED = (byte) 0b11010011;
 
+# Implementation Details #
+
+## How to Convert a Gyro Reading to a Meaningful Physical Value ##
+The gyro has only 16 bits to represent the rotational velocity. But you can configure the sensitivity of the gyro to measure up to 200, 500, or 2000 degrees/sec. The gyro attempts to map these ranges to the 16 bits. Remember that a 16 bit number can only represent 2^16 different things, so increasing the deg/sec setting makes you have a coarser granularity per bit.
+
+None of that is really important cuz we NEED the gyro fixed at 2000 deg/s
+
+So don't worry about that first paragraph. yah...
+
+This 0.07 number is just a constant that comes from the sensor datasheet. It tells you how to convert from a sensor reading in raw bits to a meaningful physical value.
+
+    private static final double degPerSecPerLSB = 0.07;
+
+## Multithreading Design ##
+
+The API is designed to kick off a separate thread in the background. This thread is like a "separate program" which calls functions on our behalf, completely in the background. The difference is that the thread shares the same memory space with our main program.
+
+We must declare many variables as _volatile_ because it gets touched by multiple threads asynchronously. Volatile will tell the processor that every time it needs to use this variable, it MUST go fetch it from main system memory, and not use a cached value (since another thread may have updated it since the cached value was updated)
+
+## Initial Zero-motion-Offset Value Determination ##
+
+When we start up the robot, the gyro might not actually read zero when not moving. To estimate what this "stationary reading offset" is, we will just read the gyro a poop-ton of times right at startup. We assume since this occurs within a few seconds of turning on the robot and before autonomous or teleop starts, the robot will be still. Since the robot is still, we just average all the readings we take at startup and call that the "stationary reading offset". This constant defines how many readings to take. More will make the zero-offset more accurate but take longer at startup.
+
+## Gyro Value Tweaking ##
+
+### Deadzone ###
+
+Just like the joysticks, the gyro can use a deadzone for improved accuracy while sitting still.
+
+If gyro reading is less than this, assume it's actually zero. This needs to be very small, as even small gyro values will add up to the angle. Making this more than zero will help reduce the effects of noise in the gyro reading, but also technically reduces angle accuracy by a lot if this is too big. Trial and Error (and sweat, blood, and tears) determined that 0.1 seems to work as a good deadzone. If the gyro seems like it's drifting in angle measurement, increase this a bit. If the angle is not correct during rotation, reduce this.
+
+### Gyro Max/Min Limits ###
+
+These are only for debugging purposes.
+
+It's just an arbitrary limit we set before we spit out warnings to the console to warn the developer the angle is no longer accurate, due to the output of the gyro saturating.
+
+### Filtering ###
+
+When reading values from the "outside world", it is common practice to filter them. This is because all signals from the real world contain noise.
+
+   observed_value = data + noise
+
+or
+
+   gyro_reading = angular_velocity + small_random_numbers
+
+Although noise sometimes is useful, it will go unloved in our code. We desire only to work with the desired data. Therefore, we must remove the noise from the observed values we get from the gyroscope.
+
+Sometimes the noise is small enough to ignore. Other times not.
+
+Sometimes the noise is small, but non-zero at all time. Other times, the noise is usually zero, but occasionally gets large and makes single readings very inaccurate.
+
+The former is called "Gaussian" noise, and the latter is called "Shot" noise. A low-pass filter is good for getting rid of Gaussian noise. A low-pass filter has been implemented in the API. A median filter is good for getting rid of Shot noise. A median filter has also been impemented int he API.
+
+
 # Integration and Other Math Things #
+
+Once we have an angular velocity from the gyroscope, we must "Integrate" it over time to calculate the angle.
 
 "Integration" is a fancy schmancy calculus thing.
  Integration is a fancy schmancy way of saying "summation"
@@ -252,43 +332,4 @@ To accurately determine the angle, we need to know precisely how much time elaps
     System.nanoTime() 
 
 which returns the time the program has been running in nanoseconds (very accurate! yay!). We will mark the time at the start of each periodic loop, and store the previous start time in this variable. To figure out the time between samples, we just subtract the previous time reading from the current one. This variable will store the old value.
-
-# Implementation Details #
-
-## How to Convert a Gyro Reading to a Meaningful Physical Value ##
-The gyro has only 16 bits to represent the rotational velocity. But you can configure the sensitivity of the gyro to measure up to 200, 500, or 2000 degrees/sec. The gyro attempts to map these ranges to the 16 bits. Remember that a 16 bit number can only represent 2^16 different things, so increasing the deg/sec setting makes you have a coarser granularity per bit.
-
-None of that is really important cuz we NEED the gyro fixed at 2000 deg/s
-
-So don't worry about that first paragraph. yah...
-
-This 0.07 number is just a constant that comes from the sensor datasheet. It tells you how to convert from a sensor reading in raw bits to a meaningful physical value.
-
-    private static final double degPerSecPerLSB = 0.07;
-
-## Multithreading Design ##
-
-The API is designed to kick off a separate thread in the background. This is like a "separate program" which calls functions on our behalf, completely in the background. The difference is that the thread shares the same memory space with our main program.
-
-We must declare many variables as Volatile: 'Volatile' because it gets touched by multiple threads asynchronously. Volatile will tell the processor that every time it needs to use this variable, it MUST go fetch it from main system memory, and not use a cached value (since another thread may have updated it since the cached value was updated)
-
-## Initial Zero-motion-Offset Value Determination ##
-
-When we start up the robot, the gyro might not actually read zero when not moving. To estimate what this "stationary reading offset" is, we will just read the gyro a poop-ton of times right at startup. We assume since this occurs within a few seconds of turning on the robot and before autonomous or teleop starts, the robot will be still. Since the robot is still, we just average all the readings we take at startup and call that the "stationary reading offset". This constant defines how many readings to take. More will make the zero-offset more accurate but take longer at startup.
-
-## Gyro Value Tweaking ##
-
-### Deadzone ###
-
-Just like the joysticks, the gyro can use a deadzone for improved accuracy while sitting still.
-
-If gyro reading is less than this, assume it's actually zero. This needs to be very small, as even small gyro values will add up to the angle. Making this more than zero will help reduce the effects of noise in the gyro reading, but also technically reduces angle accuracy by a lot if this is too big. Trial and Error (and sweat, blood, and tears) determined that 0.1 seems to work as a good deadzone. If the gyro seems like it's drifting in angle measurement, increase this a bit. If the angle is not correct during rotation, reduce this.
-
-### Gyro Max/Min Limits ###
-
-These are only for debugging purposes.
-
-It's just an arbitrary limit we set before we spit out warnings to the console to warn the developer the angle is no longer accurate, due to the output of the gyro saturating.
-
-
 
