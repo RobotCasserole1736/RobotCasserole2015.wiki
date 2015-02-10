@@ -17,3 +17,32 @@ We will use the LIDAR as a simple distance sensor, looking at the distance to a 
 # I2C Communication #
 
 For an excessively laborious explanation of I2C, please read [this](https://github.com/RobotCasserole1736/RobotCasserole2015/wiki/I2C-Gyro-API#background-on-i2c)
+
+
+# LIDAR Hardware #
+
+For an excessively laborious explanation of the LIDAR unit we are using, see [this](http://www.pulsedlight3d.com/)
+
+It's cool. It shoots lasers. 
+
+# API Usage #
+
+The LIDAR is very straightforward to use.
+
+You will need an object to describe the LIDAR
+
+    LIDAR test_lidar =new LIDAR(); 
+
+This function sets aside memory for everything the LIDAR needs. How nice.
+
+Before reading anything from the LIDAR, you will need to call the start() method. It's a good idea to do this during one of the init functions.
+
+    test_lidar.start();
+
+This function kicks off a separate thread to acquire data from the LIDAR ten times a second. Like the gyro or the PID, this acquisition function runs separately in the background, constantly acquiring data from the LIDAR. You have only to access the data.
+
+You access the data using this method: 
+
+    test_lidar.getDistanceIn()
+
+This returns a double representing the current distance read by the gyro in inches.
