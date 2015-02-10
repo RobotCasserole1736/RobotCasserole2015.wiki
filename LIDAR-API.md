@@ -1,6 +1,6 @@
 ### FULL DISCLOSURE ###
 
-To write this API, I went to [someone else's github](https://gist.github.com/tech2077/c4ba2d344bdfcddd48d2/download#) to download a file which _strongly_ influenced how this api was written.
+To write this API, I went to [someone else's github](https://gist.github.com/tech2077/c4ba2d344bdfcddd48d2/) to download a file which _strongly_ influenced how this api was written.
 
 # LIDAR Introduction #
 
