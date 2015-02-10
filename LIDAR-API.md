@@ -43,6 +43,6 @@ This function kicks off a separate thread to acquire data from the LIDAR ten tim
 
 You access the data using this method: 
 
-    test_lidar.getDistanceIn()
+    measurement = test_lidar.getDistanceIn()
 
 This returns a double representing the current distance read by the gyro in inches.
