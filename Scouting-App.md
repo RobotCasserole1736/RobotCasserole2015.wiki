@@ -9,6 +9,9 @@ Capabilities:
 * Picks up totes?
 * Stacks totes? Levels: 0-6
 * Picks up bins?
+tip up bins that are knocked over
+pick up upside down totes
+
 
 ### Autonomous Mode
 * Starting Location  - select from map
