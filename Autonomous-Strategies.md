@@ -66,4 +66,32 @@ In order of increasing complexity:
   * Command elevator down to pick up second tote from ground
     * First tote should be stacked on top of it
   * Wait some time for elevator to engage second tote (now a two-tote stack)
-  * 
+  * Command elevator up to pick up two-tote stack
+  * Wait some short time for elevator to lift two-tote stack off ground
+  * Ramp forward speed to high speed
+    *Will need a slower ramp here, since we've got two totes stacked
+  * Continue to drive forward at high speed as elevator continues to lift two-tote stack high enough to clear third and final tote.
+  * After X distance,  drive forward at low speed until LIDAR reads proper distance for picking up third tote.
+  * Command elevator down to pick up third tote from ground
+    * First two totes should be stacked on top of it
+  * Wait some time for elevator to engage third tote (now a three-tote stack)
+  * Command elevator up to pick up three-tote stack, just enough to give about two inches of ground clearance.
+  * Wait some short time for elevator to lift three-tote stack off ground
+  * Command 90-degree clockwise rotation
+  * Wait some short time for the rotation to complete
+    * Robot should now be pointed toward auto zone.
+  * Ramp forward speed to high speed 
+    * Even slower this time, since we have a three tote stack
+  * Continue to drive forward for Y total distance 
+    * Robot's center should now be in the center of the auto-zone.
+  * Wait a small time to ensure forward motion has stopped.
+  * Command a rotation counter-clockwise by 90 degrees
+  * Wait for rotation to complete
+  * Command elevator to lower three-tote stack to floor
+  * Wait for totes to be stable on floor
+  * Command drive in reverse for Z distance at low speed
+    * Low speed to avoid problems of running into the tote stack
+    * Distance should be about the length of the totes plus a few inches to ensure we are not in contact with them at all.
+  * Wait for Teleop
+
+
