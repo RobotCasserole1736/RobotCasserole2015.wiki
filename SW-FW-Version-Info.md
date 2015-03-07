@@ -3,7 +3,7 @@ To communicate with the Field Management System, all components of software must
 
 # Records #
 
-Device | Drivers Station | Eclipse FRC Plugin |
+| Device | Drivers Station | Eclipse FRC Plugin |
 Min Req.|  08021500 |  	0.1.0.20150101163 |
  ------------ | :-----------: | -----------: |
 Kirby | 09021500 | |
