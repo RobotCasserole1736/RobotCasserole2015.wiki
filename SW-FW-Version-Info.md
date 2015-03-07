@@ -5,7 +5,7 @@ To communicate with the Field Management System, all components of software must
 
 Device | Drivers Station | Eclipse FRC Java Plugin |
 ------------ | ----------- | ----------- |
-Min Req.|  08021500 |  	0.1.0.20150101163 |
+Min Req.|  08021500 | 0.1.0.20150101163 |
 Kirby | 09021500 | 0.1.0.201501011639 |
 Glados | 09021500 | 0.1.0.201501011639 |
 Ada | 09021500 | 0.1.0.201501221609 |
