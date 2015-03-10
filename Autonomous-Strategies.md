@@ -46,10 +46,28 @@ In order of increasing complexity:
   * Command arms lowered
   * Wait for arms lowered and engaged in recycle bins
   * Drive in reverse some distance 
+  * Cycle arms up and down, continue to traverse in reverse
+  * After some number of cycles, command arms up
+  * Wait some time for arms to raise
+  * Command 90 degree counterclockwise rotation
+  * Wait for rotation to complete
+  * Traverse forward for specific number of inches to reach centerpoint of other two recycle bins
+  * Command 90 degrees clockwise rotation
+  * Wait for rotation to complete
+  * Command forward motion by some number of inches to position for picking up second set of barrels
   * Wait for Teleop
-* Shooting for Container set, not robot set
+* Shooting for simply acquiring all four barrels within a few seconds of teleop starting
 
-## 5. MegaHardThingWhereWeGetThreeTotes ##
+## 5. Retrieve Two Recycling Containers, position for retrieving Two more ##
+* Given starting position near landfill 
+* Event Sequence:
+  * Drive forward by some small distance
+  * Command arms lowered
+  * Wait for arms lowered and engaged in recycle bins
+  * Drive in reverse some distance 
+  * Wait for Teleop
+
+## 6. MegaHardThingWhereWeGetThreeTotes ##
 * Given starting position, facing field left, with elevator positioned over first yellow tote
 * Assume teammates are capable of clearing at least the right and middle recycle containers out of the way before we reach them
 * Event Sequence:
